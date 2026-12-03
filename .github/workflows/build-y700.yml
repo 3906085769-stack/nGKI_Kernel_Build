@@ -11,7 +11,7 @@ env:
   CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu- TARGET_PRODUCT=sheng"
   EXTRA_CMDS : "LLVM=1 LLVM_IAS=1"
 
-  # 核心：Y700 内核源码和分支
+  # Y700 内核源码和分支
   KERNEL_SOURCE : "https://github.com/lolipuru/kernel_lenovo_sm8475.git"
   KERNEL_BRANCH : "lineage-24.0"
 
@@ -25,7 +25,7 @@ env:
   GCC_32_BRANCH : "android12L-release"
 
   DEFCONFIG_SOURCE: ""
-  # 注意：如果这一步报错找不到文件，请去源码仓库的 arch/arm64/configs/ 看一眼真名
+  # 注意：如果编译报错找不到文件，请去源码仓库的 arch/arm64/configs/ 看真名
   DEFCONFIG_NAME : "vendor/sheng_defconfig" 
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
@@ -35,7 +35,7 @@ env:
   KERNELSU_AUTO_GET : "true"
   KERNELSU_AUTO_FORK : "sukisu" 
 
-  # 先关掉 SUSFS，确保能编译成功
+  # 关掉 SUSFS
   SUSFS_ENABLE : false
   SUSFS_FIXED : false
 
@@ -54,7 +54,6 @@ env:
   KERNELSU_METHOD: "manual" 
   KERNELSU_SUS_PATCH: "false"
 
-  # 修改了补丁源和分支，解决之前的找不到分支报错
   PATCHES_SOURCE: "JackA1ltman/NonGKI_Kernel_Patches" 
   PATCHES_BRANCH: "main" 
 
@@ -65,13 +64,14 @@ env:
   DROIDSPACES_ENABLE: "false" 
   NOMOUNT_ENABLE: "true" 
   FGETPRIORITY_ENABLE: "true" 
-  VPNHIDE_ENABLE: "true" 
+  
+  # 【核心修改】刚才报错的地方，必须改成 false，否则 4.19 内核编译不通过
+  VPNHIDE_ENABLE: "false" 
 
   HOOK_METHOD: "syscall" 
-
   KERNEL_PATCH: "false" 
 
-  # 开启你想要的 KPM 功能
+  # 开启 KPM 功能
   KPM_ENABLE: "true" 
   KPM_INLINE: "true" 
   KPM_KPATCH_NEXT: "false" 

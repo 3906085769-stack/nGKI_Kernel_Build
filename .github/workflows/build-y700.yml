@@ -25,7 +25,6 @@ env:
   GCC_32_BRANCH : "android12L-release"
 
   DEFCONFIG_SOURCE: ""
-  # 注意：如果编译报错找不到文件，请去源码仓库的 arch/arm64/configs/ 看真名
   DEFCONFIG_NAME : "vendor/sheng_defconfig" 
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
@@ -35,7 +34,7 @@ env:
   KERNELSU_AUTO_GET : "true"
   KERNELSU_AUTO_FORK : "sukisu" 
 
-  # 关掉 SUSFS
+  # 关掉 SUSFS 和 VPNHide (这两个对老内核不友好)
   SUSFS_ENABLE : false
   SUSFS_FIXED : false
 
@@ -64,16 +63,14 @@ env:
   DROIDSPACES_ENABLE: "false" 
   NOMOUNT_ENABLE: "true" 
   FGETPRIORITY_ENABLE: "true" 
-  
-  # 【核心修改】刚才报错的地方，必须改成 false，否则 4.19 内核编译不通过
   VPNHIDE_ENABLE: "false" 
 
   HOOK_METHOD: "syscall" 
   KERNEL_PATCH: "false" 
 
-  # 开启 KPM 功能
-  KPM_ENABLE: "true" 
-  KPM_INLINE: "true" 
+  # 【核心修改】关闭 KPM，解决刚才的 Makefile Error 2 编译崩溃
+  KPM_ENABLE: "false" 
+  KPM_INLINE: "false" 
   KPM_KPATCH_NEXT: "false" 
   KPM_PATCH_SOURCE: "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU_patch/refs/heads/main/kpm/patch_linux" 
 

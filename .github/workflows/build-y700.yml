@@ -55,20 +55,22 @@ env:
   SUSFS_FOLDER_FIXED: "" 
   SUSFS_PATCH_FIXED: "" 
 
-  # 【大清洗】全部关掉，只留 KSU 基础编译
   REKERNEL_ENABLE: "false" 
   DROIDSPACES_ENABLE: "false" 
   NOMOUNT_ENABLE: "false" 
   FGETPRIORITY_ENABLE: "false" 
   VPNHIDE_ENABLE: "false" 
-  KPM_ENABLE: "false" 
-  KPM_INLINE: "false" 
-  KPM_KPATCH_NEXT: "false" 
-  BASEBAND_GUARD_ENABLE: "false" 
-  BASEBAND_GUARD_BOOT: "false" 
 
   HOOK_METHOD: "syscall" 
   KERNEL_PATCH: "false" 
+
+  KPM_ENABLE: "false" 
+  KPM_INLINE: "false" 
+  KPM_KPATCH_NEXT: "false" 
+  KPM_PATCH_SOURCE: "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU_patch/refs/heads/main/kpm/patch_linux" 
+
+  BASEBAND_GUARD_ENABLE: "false" 
+  BASEBAND_GUARD_BOOT: "false" 
 
   GENERATE_DTB: "true" 
   GENERATE_CHIP: "qcom" 
@@ -101,9 +103,14 @@ jobs:
         uses: ./.github/workflows/patch-susfs
       - name: 🔗 Patch for no-kprobe
         uses: ./.github/workflows/patch-no-kprobe
+      
+      # 【核心魔法】在这里强行把缺失的头文件塞进去！
       - name: 🪛 Extra Kernel Options
         run: |
           cd $GITHUB_WORKSPACE/device_kernel
+          # 解决 fs/stat.c 找不到 ksu_handle_stat 的问题
+          sed -i '1i #include <linux/ksu.h>' fs/stat.c
+          
       - name: 🚀 Build Process
         uses: ./.github/workflows/build-process
       - name: 🔩 Pack Process

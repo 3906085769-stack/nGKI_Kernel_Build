@@ -4,12 +4,14 @@ on:
   workflow_dispatch:
 
 env:
+  # Device env
   DEVICE_NAME : "lenovo_y700"
   DEVICE_CODENAME : "sheng"
+
   CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu- TARGET_PRODUCT=sheng"
   EXTRA_CMDS : "LLVM=1 LLVM_IAS=1"
-  
-  # 源码地址和分支
+
+  # 核心：Y700 内核源码和分支
   KERNEL_SOURCE : "https://github.com/lolipuru/kernel_lenovo_sm8475.git"
   KERNEL_BRANCH : "lineage-24.0"
 
@@ -23,6 +25,7 @@ env:
   GCC_32_BRANCH : "android12L-release"
 
   DEFCONFIG_SOURCE: ""
+  # 注意：如果这一步报错找不到文件，请去源码仓库的 arch/arm64/configs/ 看一眼真名
   DEFCONFIG_NAME : "vendor/sheng_defconfig" 
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
@@ -32,8 +35,9 @@ env:
   KERNELSU_AUTO_GET : "true"
   KERNELSU_AUTO_FORK : "sukisu" 
 
-  SUSFS_ENABLE : true
-  SUSFS_FIXED : true
+  # 先关掉 SUSFS，确保能编译成功
+  SUSFS_ENABLE : false
+  SUSFS_FIXED : false
 
   AK3_SOURCE : "https://github.com/cyberc3dr/AnyKernel3.git"
   AK3_BRANCH : "master" 
@@ -46,11 +50,13 @@ env:
   PACK_METHOD: "AnyKernel3"
   PACK_KMODULES: "false"
 
+  # 4.19 必须使用 manual 方式
   KERNELSU_METHOD: "manual" 
   KERNELSU_SUS_PATCH: "false"
 
-  PATCHES_SOURCE: "cyberc3dr/NonGKI_Kernel_Patches" 
-  PATCHES_BRANCH: "common-4.19" 
+  # 修改了补丁源和分支，解决之前的找不到分支报错
+  PATCHES_SOURCE: "JackA1ltman/NonGKI_Kernel_Patches" 
+  PATCHES_BRANCH: "main" 
 
   SUSFS_FOLDER_FIXED: "" 
   SUSFS_PATCH_FIXED: "" 
@@ -62,8 +68,10 @@ env:
   VPNHIDE_ENABLE: "true" 
 
   HOOK_METHOD: "syscall" 
+
   KERNEL_PATCH: "false" 
 
+  # 开启你想要的 KPM 功能
   KPM_ENABLE: "true" 
   KPM_INLINE: "true" 
   KPM_KPATCH_NEXT: "false" 
